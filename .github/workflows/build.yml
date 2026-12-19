@@ -41,6 +41,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: lxr-k2-desktop-unverified
+          retention-days: ${{ (startsWith(github.head_ref || github.ref_name, 'release/') || startsWith(github.head_ref || github.ref_name, 'rc/')) && 14 || 3 }}
           path: |
             build/release/*.img
             build/release/*.elf
